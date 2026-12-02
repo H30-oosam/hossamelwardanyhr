@@ -1,0 +1,17 @@
+{
+  "name": "hossam-elwardany-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "الموقع الشخصي للمستشار حسام الورداني — HR Consultant | Legal Consultant | Internationally Certified Trainer",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build:pages": "python3 tools/build_pages.py"
+  },
+  "keywords": ["hr", "consulting", "personal-website", "arabic", "rtl"],
+  "license": "UNLICENSED"
+}

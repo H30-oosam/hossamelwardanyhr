@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08203a">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | المستشار حسام الورداني</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ============ login ============ -->
+<section class="login-view" id="loginView">
+  <div class="login-card">
+    <div class="login-brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0c2b4a"/><path d="M16 46V18h6v11h12V18h6v28h-6V35H22v11z" fill="#e2c469"/><path d="M44 18h6l-9 28h-6z" fill="#fff" opacity=".92"/><rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".7"/></svg>
+      <div>
+        <b>HOSSAM ELWARDANY</b>
+        <span>لوحة التحكم</span>
+      </div>
+    </div>
+    <h1>تسجيل الدخول</h1>
+    <p class="login-sub">أدخل كلمة المرور للوصول إلى إدارة الموقع.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      </div>
+      <button class="btn btn-gold" type="submit" style="width:100%;margin-top:.4rem">دخول</button>
+      <p class="notice error" id="loginError" hidden></p>
+    </form>
+    <a class="login-back" href="/">← العودة إلى الموقع</a>
+  </div>
+</section>
+
+<!-- ============ app ============ -->
+<div class="admin-shell" id="appView" hidden>
+  <aside class="admin-sidebar" id="sidebar" aria-label="قائمة لوحة التحكم">
+    <div class="sidebar-brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0c2b4a"/><path d="M16 46V18h6v11h12V18h6v28h-6V35H22v11z" fill="#e2c469"/><path d="M44 18h6l-9 28h-6z" fill="#fff" opacity=".92"/></svg>
+      <div><b>HOSSAM ELWARDANY</b><span>Admin Dashboard</span></div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button type="button" data-section="dashboard" class="is-active"><span class="si">◧</span> الرئيسية</button>
+      <button type="button" data-section="profile"><span class="si">◍</span> الملف الشخصي</button>
+      <button type="button" data-section="services"><span class="si">◈</span> الخدمات</button>
+      <button type="button" data-section="projects"><span class="si">▤</span> المشروعات</button>
+      <button type="button" data-section="books"><span class="si">▣</span> الكتب</button>
+      <button type="button" data-section="certificates"><span class="si">✦</span> الشهادات</button>
+      <button type="button" data-section="articles"><span class="si">✎</span> المقالات</button>
+      <button type="button" data-section="clients"><span class="si">▥</span> العملاء</button>
+      <button type="button" data-section="testimonials"><span class="si">❝</span> آراء العملاء</button>
+      <button type="button" data-section="leads"><span class="si">✉</span> الطلبات <span class="badge" id="leadsBadge" hidden>0</span></button>
+      <button type="button" data-section="media"><span class="si">▦</span> مكتبة الوسائط</button>
+      <button type="button" data-section="seo"><span class="si">◎</span> SEO</button>
+      <button type="button" data-section="social"><span class="si">⌘</span> التواصل الاجتماعي</button>
+      <button type="button" data-section="settings"><span class="si">⚙</span> إعدادات الموقع</button>
+      <button type="button" data-section="security"><span class="si">⛨</span> الأمان</button>
+      <button type="button" data-section="activity"><span class="si">⟲</span> سجل النشاط</button>
+    </nav>
+    <div class="sidebar-foot">
+      <a class="sidebar-link" href="/" target="_blank" rel="noopener">عرض الموقع ↗</a>
+      <button type="button" class="sidebar-link" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="فتح القائمة">☰</button>
+      <div>
+        <h1 id="sectionTitle">الرئيسية</h1>
+        <p id="sectionSub" class="admin-sub">نظرة عامة على محتوى الموقع</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="save-state" id="saveState" aria-live="polite"></span>
+        <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">الموقع</a>
+      </div>
+    </header>
+    <main class="admin-content" id="adminContent" aria-live="polite"></main>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">تأكيد الحذف</h3>
+    <p id="confirmText">هل أنت متأكد من حذف هذا العنصر؟ لا يمكن التراجع عن هذه الخطوة.</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger btn-sm" id="confirmYes">حذف</button>
+      <button class="btn btn-ghost btn-sm" id="confirmNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editorModal" hidden>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="modal-head">
+      <h3 id="editorTitle">تعديل</h3>
+      <button type="button" class="icon-btn" id="editorClose" aria-label="إغلاق">✕</button>
+    </div>
+    <form id="editorForm" class="editor-form"></form>
+    <div class="modal-actions">
+      <button class="btn btn-primary" form="editorForm" type="submit" id="editorSave">حفظ</button>
+      <button class="btn btn-ghost" type="button" id="editorCancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/js/admin.js" defer></script>
+</body>
+</html>
